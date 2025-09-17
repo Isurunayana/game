@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Game Menu</title>
+  <style>
+    body {
+      background: #0c0f1a;
+      color: white;
+      font-family: 'Arial Rounded MT Bold', Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    .top-bar {
+      width: 90%;
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 30px;
+    }
+
+    .back-btn {
+      background: #5a2d91;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    .lang-btn {
+      background: #1c1f2f;
+      border-radius: 25px;
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      width: 90%;
+      max-width: 800px;
+    }
+
+    .card {
+      border-radius: 20px;
+      padding: 20px;
+      text-align: center;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+    .card:hover {
+      transform: scale(1.05);
+    }
+
+    .card img {
+      width: 60px;
+      margin-bottom: 15px;
+    }
+
+    /* Colors */
+    .pink { background: #2d1436; border: 3px solid #ff2d9d; }
+    .blue { background: #13203c; border: 3px solid #3ea6ff; }
+    .teal { background: #122b2d; border: 3px solid #27e5c3; }
+    .orange { background: #2d1f13; border: 3px solid #ff7b29; }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <div class="back-btn" onclick="document.location='object_game.html'">←</div>
+    <div class="lang-btn">🌐 Language</div>
+  </div>
+
+  <div class="grid">
+    <div class="card pink" onclick="launch('Object Counting Game')">
+      🍊🍎🍌
+      <div>OBJECT COUNTING GAME</div>
+    </div>
+    <div class="card blue" onclick="launch('Number Tracing Game')">
+      <div style="font-size:50px; color:orange;">5</div>
+      <div>NUMBER TRACING GAME</div>
+    </div>
+    <div class="card teal" onclick="launch('Digital Blocks for Arithmetic')">
+      <div style="font-size:30px;">3 ➕ 4</div>
+      <div>DIGITAL BLOCKS FOR ARITHMETIC</div>
+    </div>
+    <div class="card orange" onclick="launch('Visual Matching Game')">
+      🚗 ✅ 🚙
+      <div>VISUAL MATCHING GAME</div>
+    </div>
+  </div>
+
+  <script>
+    function launch(gameName) {
+      alert("Launching " + gameName + "...");
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Object Counting Game</title>
+  <style>
+    body {
+      background: #0c0f1a;
+      font-family: 'Arial Rounded MT Bold', Arial, sans-serif;
+      color: #fff;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    header {
+      width: 90%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 20px 0;
+    }
+
+    .back-btn, .lang-btn {
+      background: #ff7b29;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .lang-btn {
+      border-radius: 15px;
+      width: auto;
+      padding: 10px 20px;
+    }
+
+    h1 {
+      font-size: 28px;
+      margin: 10px 0 20px;
+    }
+
+    .objects {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+      max-width: 700px;
+      margin-bottom: 30px;
+    }
+
+    .object {
+      font-size: 40px;
+    }
+
+    .options {
+      display: flex;
+      gap: 20px;
+    }
+
+    .option {
+      padding: 15px 30px;
+      border-radius: 20px;
+      font-size: 24px;
+      font-weight: bold;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.2s ease;
+    }
+    .option:hover {
+      transform: scale(1.1);
+    }
+
+    .purple { background: #6a4c93; color: #fff; }
+    .teal { background: #2ec4b6; color: #fff; }
+    .orange { background: #ff7b29; color: #fff; }
+    .green { background: #4caf50; color: #fff; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="back-btn" onclick="document.location='game_result.html'">←</div>
+    <div class="lang-btn">EN</div>
+  </header>
+
+  <h1>How many objects are there?</h1>
+
+  <div class="objects" id="objects"></div>
+
+  <div class="options" id="options"></div>
+
+  <script>
+    const emojis = ["🍎","⭐","🟦","🧱"];
+    const objectsContainer = document.getElementById("objects");
+    const optionsContainer = document.getElementById("options");
+
+    let correctAnswer = 0;
+
+    function generateGame() {
+      objectsContainer.innerHTML = "";
+      optionsContainer.innerHTML = "";
+
+      // Random number of objects between 8–15
+      const count = Math.floor(Math.random() * 8) + 8;
+      correctAnswer = count;
+
+      // Place objects
+      for (let i = 0; i < count; i++) {
+        const obj = document.createElement("div");
+        obj.className = "object";
+        obj.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        objectsContainer.appendChild(obj);
+      }
+
+      // Generate options
+      const options = new Set([count]);
+      while (options.size < 4) {
+        options.add(count + Math.floor(Math.random() * 5) - 2);
+      }
+      const shuffled = Array.from(options).sort(() => Math.random() - 0.5);
+
+      const colors = ["purple", "teal", "orange", "green"];
+      shuffled.forEach((num, i) => {
+        const btn = document.createElement("button");
+        btn.className = `option ${colors[i]}`;
+        btn.textContent = num;
+        btn.onclick = () => checkAnswer(num);
+        optionsContainer.appendChild(btn);
+      });
+    }
+
+    function checkAnswer(selected) {
+      if (selected === correctAnswer) {
+        alert("✅ Correct!");
+      } else {
+        alert("❌ Try again!");
+      }
+      generateGame();
+    }
+
+    generateGame();
+  </script>
+</body>
+</html>

@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Results Interface - Dark Theme</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: #121212;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #e0e0e0;
+        }
+        
+        .container {
+            background: #1e1e1e;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            width: 100%;
+            max-width: 500px;
+            overflow: hidden;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header {
+            margin-bottom: 25px;
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #e2e8f0;
+            margin-bottom: 8px;
+        }
+        
+        .game-title {
+            font-size: 18px;
+            color: #63b3ed;
+            font-weight: 600;
+            margin-bottom: 30px;
+        }
+        
+        .completion-message {
+            background: #2d3748;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            border-left: 4px solid #63b3ed;
+        }
+        
+        .completion-message h2 {
+            font-size: 22px;
+            color: #63b3ed;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .completion-message p {
+            color: #a0aec0;
+            font-size: 16px;
+        }
+        
+        .stats-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-box {
+            background: #2d3748;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .stat-box:hover {
+            transform: translateY(-5px);
+            background: #3c4b64;
+        }
+        
+        .stat-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: #63b3ed;
+            margin-bottom: 8px;
+        }
+        
+        .stat-label {
+            font-size: 16px;
+            color: #cbd5e0;
+        }
+        
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .btn {
+            padding: 14px 28px;
+            border-radius: 8px;
+            border: none;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .btn i {
+            margin-right: 8px;
+        }
+        
+        .btn-primary {
+            background: #63b3ed;
+            color: #1a202c;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #63b3ed;
+            color: #63b3ed;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+        }
+        
+        .btn-primary:hover {
+            background: #4299e1;
+        }
+        
+        .btn-outline:hover {
+            background: rgba(99, 179, 237, 0.1);
+        }
+        
+        .progress-ring {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 25px;
+        }
+        
+        .progress-circle {
+            transform: rotate(-90deg);
+        }
+        
+        .progress-circle-bg {
+            fill: none;
+            stroke: #2d3748;
+            stroke-width: 6;
+        }
+        
+        .progress-circle-value {
+            fill: none;
+            stroke: #63b3ed;
+            stroke-width: 6;
+            stroke-linecap: round;
+            transition: stroke-dasharray 0.5s ease;
+        }
+        
+        .progress-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 24px;
+            font-weight: 700;
+            color: #63b3ed;
+        }
+        
+        @media (min-width: 600px) {
+            .stats-container {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        
+        /* Confetti animation */
+        @keyframes confettiFall {
+            0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(500px) rotate(360deg); opacity: 0; }
+        }
+        
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #63b3ed;
+            opacity: 0;
+            z-index: 1000;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Adam Mitchell</h1>
+            <div class="game-title">Math Adventure</div>
+        </div>
+        
+        <div class="progress-ring">
+            <svg class="progress-circle" width="120" height="120" viewBox="0 0 120 120">
+                <circle class="progress-circle-bg" cx="60" cy="60" r="54"></circle>
+                <circle class="progress-circle-value" cx="60" cy="60" r="54" stroke-dasharray="339.292" stroke-dashoffset="67.8584"></circle>
+            </svg>
+            <div class="progress-text">80%</div>
+        </div>
+        
+        <div class="completion-message">
+            <h2>You completed the game!</h2>
+            <p>Great job on your math adventure!</p>
+        </div>
+        
+        <div class="stats-container">
+            <div class="stat-box">
+                <div class="stat-value">15</div>
+                <div class="stat-label">Questions Answered</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value">12</div>
+                <div class="stat-label">Correct Answers</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value">08</div>
+                <div class="stat-label">Time Taken</div>
+            </div>
+        </div>
+        
+        <div class="action-buttons">
+            <button class="btn btn-outline" id="reviewBtn">
+                <i class="fas fa-redo"></i> Review
+            </button>
+            <button class="btn btn-primary" id="nextBtn">
+                Next Level <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Create confetti effect
+            function createConfetti() {
+                const colors = ['#63b3ed', '#4299e1', '#3182ce', '#90cdf4'];
+                const container = document.body;
+                
+                for (let i = 0; i < 50; i++) {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.width = (5 + Math.random() * 10) + 'px';
+                    confetti.style.height = (5 + Math.random() * 10) + 'px';
+                    confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                    
+                    const animationDuration = (2 + Math.random() * 3) + 's';
+                    const animationDelay = (Math.random() * 2) + 's';
+                    
+                    confetti.style.animation = `confettiFall ${animationDuration} ease-out ${animationDelay} forwards`;
+                    
+                    container.appendChild(confetti);
+                    
+                    // Remove confetti after animation completes
+                    setTimeout(() => {
+                        confetti.remove();
+                    }, 5000);
+                }
+            }
+            
+            // Create initial confetti
+            createConfetti();
+            
+            // Add more confetti every few seconds
+            setInterval(createConfetti, 3000);
+            
+            // Button functionality
+            const reviewBtn = document.getElementById('reviewBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            
+            reviewBtn.addEventListener('click', function() {
+                alert('Review functionality would be implemented here.');
+            });
+            
+            nextBtn.addEventListener('click', function() {
+                alert('Moving to the next level!');
+            });
+            
+            // Animate progress circle
+            const progressValue = document.querySelector('.progress-circle-value');
+            setTimeout(() => {
+                progressValue.style.strokeDashoffset = '67.8584'; // 80% complete
+            }, 500);
+        });
+    </script>
+</body>
+</html>

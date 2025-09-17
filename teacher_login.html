@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Login</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #e6e6e6;
+        }
+        
+        .login-container {
+            background-color: rgba(30, 30, 46, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            width: 100%;
+            max-width: 400px;
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .login-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .login-header h1 {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #f0f0f0;
+        }
+        
+        .language-selector {
+            text-align: right;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+            float: right;
+        }
+        
+        .language-button {
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 6px;
+            padding: 8px 15px;
+            color: #a0a0c0;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+        
+        .language-button:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .language-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: rgba(30, 30, 46, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 6px;
+            width: 150px;
+            margin-top: 5px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            display: none;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+        
+        .language-dropdown.show {
+            display: block;
+        }
+        
+        .language-option {
+            padding: 10px 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .language-option:hover {
+            background: rgba(108, 99, 255, 0.2);
+            color: #a29bfe;
+        }
+        
+        .language-option.active {
+            background: rgba(108, 99, 255, 0.3);
+            color: #6c63ff;
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+            clear: both;
+        }
+        
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: #a0a0c0;
+        }
+        
+        .input-group input {
+            width: 100%;
+            padding: 14px;
+            background-color: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 6px;
+            color: #fff;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .input-group input:focus {
+            outline: none;
+            border-color: #6c63ff;
+            background-color: rgba(108, 99, 255, 0.1);
+        }
+        
+        .forgot-password {
+            text-align: right;
+            margin-bottom: 25px;
+        }
+        
+        .forgot-password a {
+            color: #6c63ff;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s ease;
+        }
+        
+        .forgot-password a:hover {
+            color: #a29bfe;
+            text-decoration: underline;
+        }
+        
+        .login-button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(to right, #6c63ff, #4a44c9);
+            border: none;
+            border-radius: 6px;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(108, 99, 255, 0.3);
+        }
+        
+        .login-button:hover {
+            background: linear-gradient(to right, #5a52d5, #403bb0);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(108, 99, 255, 0.4);
+        }
+        
+        .login-button:active {
+            transform: translateY(0);
+        }
+        
+        .secure-login {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 14px;
+            color: #a0a0c0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .secure-login::before {
+            content: "🔒";
+            margin-right: 8px;
+        }
+        
+        @media (max-width: 480px) {
+            .login-container {
+                padding: 20px;
+            }
+            
+            .login-header h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="language-selector">
+            <div class="language-button" id="languageButton">
+                <i class="fas fa-globe"></i>
+                <span>English</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="language-dropdown" id="languageDropdown">
+                <div class="language-option active" data-lang="en">
+                    <i class="fas fa-check"></i>
+                    <span>English</span>
+                </div>
+                <div class="language-option" data-lang="es">
+                    <i class="fas fa-check" style="visibility: hidden;"></i>
+                    <span>Español</span>
+                </div>
+                <div class="language-option" data-lang="fr">
+                    <i class="fas fa-check" style="visibility: hidden;"></i>
+                    <span>Français</span>
+                </div>
+                <div class="language-option" data-lang="de">
+                    <i class="fas fa-check" style="visibility: hidden;"></i>
+                    <span>Deutsch</span>
+                </div>
+                <div class="language-option" data-lang="zh">
+                    <i class="fas fa-check" style="visibility: hidden;"></i>
+                    <span>中文</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="login-header">
+            <h1>Teacher Login</h1>
+        </div>
+        
+        <div class="input-group">
+            <label for="username">Username</label>
+            <input type="text" id="username" placeholder="Enter your username">
+        </div>
+        
+        <div class="input-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="Enter your password">
+        </div>
+        
+        <div class="forgot-password">
+            <a href="#">Forgot password?</a>
+        </div>
+        
+        <button class="login-button" id="loginButton" onclick="document.location='teacher_dashboard.html'">Login</button>
+        
+        <div class="secure-login">Secure Login</div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const loginButton = document.getElementById('loginButton');
+            const usernameInput = document.getElementById('username');
+            const passwordInput = document.getElementById('password');
+            const languageButton = document.getElementById('languageButton');
+            const languageDropdown = document.getElementById('languageDropdown');
+            const languageOptions = document.querySelectorAll('.language-option');
+            
+            // Focus on username input when page loads
+            usernameInput.focus();
+            
+            // Toggle language dropdown
+            languageButton.addEventListener('click', function(e) {
+                e.stopPropagation();
+                languageDropdown.classList.toggle('show');
+            });
+            
+            // Close dropdown when clicking outside
+            document.addEventListener('click', function(e) {
+                if (!languageButton.contains(e.target) && !languageDropdown.contains(e.target)) {
+                    languageDropdown.classList.remove('show');
+                }
+            });
+            
+            // Handle language selection
+            languageOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    const lang = this.getAttribute('data-lang');
+                    
+                    // Update active language
+                    languageOptions.forEach(opt => {
+                        opt.classList.remove('active');
+                        opt.querySelector('.fa-check').style.visibility = 'hidden';
+                    });
+                    
+                    this.classList.add('active');
+                    this.querySelector('.fa-check').style.visibility = 'visible';
+                    
+                    // Update button text
+                    languageButton.querySelector('span').textContent = this.querySelector('span').textContent;
+                    
+                    // Close dropdown
+                    languageDropdown.classList.remove('show');
+                    
+                    // In a real app, you would change the language here
+                    console.log('Language changed to:', lang);
+                    
+                    // Show feedback
+                    alert(`Language changed to ${this.querySelector('span').textContent}`);
+                });
+            });
+            
+            // Handle login button click
+            loginButton.addEventListener('click', function() {
+                const username = usernameInput.value.trim();
+                const password = passwordInput.value.trim();
+                
+                if (!username) {
+                    alert('Please enter your username');
+                    usernameInput.focus();
+                    return;
+                }
+                
+                if (!password) {
+                    alert('Please enter your password');
+                    passwordInput.focus();
+                    return;
+                }
+                
+                // Simulate login process
+                loginButton.textContent = 'Logging in...';
+                loginButton.disabled = true;
+                
+                // In a real application, you would send this data to a server
+                setTimeout(function() {
+                    alert('Login successful! Redirecting to dashboard...');
+                    loginButton.textContent = 'Login';
+                    loginButton.disabled = false;
+                    
+                    // Redirect to dashboard (in a real application)
+                    // window.location.href = 'teacher_dashboard.html';
+                }, 1000);
+            });
+            
+            // Allow form submission with Enter key
+            document.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    loginButton.click();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

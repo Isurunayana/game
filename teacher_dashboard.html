@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Dashboard - Dark Theme</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #121212;
+            color: #e0e0e0;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            width: 250px;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #e0e0e0;
+            padding: 20px 0;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+            border-right: 1px solid #2d3748;
+        }
+        
+        .logo {
+            text-align: center;
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 20px;
+        }
+        
+        .logo h1 {
+            font-size: 24px;
+            font-weight: 600;
+            color: #63b3ed;
+        }
+        
+        .nav-links {
+            list-style: none;
+            padding: 0 15px;
+        }
+        
+        .nav-links li {
+            padding: 12px 15px;
+            border-radius: 5px;
+            margin-bottom: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #cbd5e0;
+        }
+        
+        .nav-links li:hover {
+            background: rgba(99, 179, 237, 0.1);
+            color: #63b3ed;
+        }
+        
+        .nav-links li.active {
+            background: rgba(99, 179, 237, 0.2);
+            font-weight: 600;
+            color: #63b3ed;
+        }
+        
+        .nav-links i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+        
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .header h2 {
+            font-size: 28px;
+            color: #e2e8f0;
+            font-weight: 700;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .user-info img {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #63b3ed;
+        }
+        
+        /* Dashboard Cards */
+        .dashboard-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .card {
+            background: #1e1e1e;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            padding: 20px;
+            transition: transform 0.3s ease;
+            border: 1px solid #2d3748;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #2d3748;
+        }
+        
+        .card-header h3 {
+            font-size: 18px;
+            color: #e2e8f0;
+        }
+        
+        /* Students List */
+        .students-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .student-card {
+            background: #1e1e1e;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease;
+            border: 1px solid #2d3748;
+        }
+        
+        .student-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .student-info {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .student-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 15px;
+            border: 3px solid #63b3ed;
+        }
+        
+        .student-details h3 {
+            font-size: 18px;
+            color: #e2e8f0;
+            margin-bottom: 5px;
+        }
+        
+        .student-details p {
+            color: #a0aec0;
+            font-size: 14px;
+        }
+        
+        .student-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            padding: 10px 0;
+            border-top: 1px solid #2d3748;
+            border-bottom: 1px solid #2d3748;
+        }
+        
+        .stat {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 20px;
+            font-weight: 700;
+            color: #63b3ed;
+        }
+        
+        .stat-label {
+            font-size: 12px;
+            color: #a0aec0;
+        }
+        
+        .student-activities {
+            margin-bottom: 15px;
+        }
+        
+        .activity {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        
+        .activity i {
+            margin-right: 10px;
+            color: #63b3ed;
+        }
+        
+        .activity-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn {
+            padding: 8px 15px;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background: #63b3ed;
+            color: #1a202c;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #63b3ed;
+            color: #63b3ed;
+        }
+        
+        .btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+        
+        /* Roster Snapshot */
+        .roster-snapshot {
+            background: #1e1e1e;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            padding: 20px;
+            margin-top: 30px;
+            border: 1px solid #2d3748;
+        }
+        
+        .roster-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        
+        .roster-table th, .roster-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #2d3748;
+        }
+        
+        .roster-table th {
+            background-color: #2d3748;
+            color: #e2e8f0;
+            font-weight: 600;
+        }
+        
+        .roster-table tr:hover {
+            background-color: #2d3748;
+        }
+        
+        .status-badge {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .status-on-track {
+            background: rgba(46, 204, 113, 0.2);
+            color: #2ecc71;
+        }
+        
+        .status-needs-attention {
+            background: rgba(231, 76, 60, 0.2);
+            color: #e74c3c;
+        }
+        
+        /* Charts */
+        .chart-container {
+            margin-top: 20px;
+            height: 200px;
+            position: relative;
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                padding: 10px 0;
+            }
+            
+            .nav-links {
+                display: flex;
+                overflow-x: auto;
+                padding-bottom: 10px;
+            }
+            
+            .nav-links li {
+                margin-right: 10px;
+                white-space: nowrap;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .dashboard-cards,
+            .students-list {
+                grid-template-columns: 1fr;
+            }
+            
+            .student-stats {
+                flex-wrap: wrap;
+            }
+            
+            .stat {
+                flex: 0 0 50%;
+                margin-bottom: 10px;
+            }
+        }
+        
+        /* Logout section */
+        .logout-section {
+            margin-top: 30px;
+            text-align: center;
+            padding: 20px;
+            background: #1e1e1e;
+            border-radius: 12px;
+            border: 1px solid #2d3748;
+        }
+        
+        .logout-btn {
+            padding: 12px 25px;
+            background: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .logout-btn:hover {
+            background: #c0392b;
+            transform: translateY(-2px);
+        }
+        
+        /* Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #2d3748;
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #63b3ed;
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4299e1;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo">
+                <h1>EduDashboard</h1>
+            </div>
+            <ul class="nav-links">
+                
+              
+                <li onclick="window.location.href='classroom_dashboard.html'" style="cursor: pointer;">
+                <i class="fas fa-chalkboard"></i> Classroom Overview </li>
+
+
+               <li onclick="window.location.href='student_dashboard.html'" style="cursor: pointer;">
+                <i class="fas fa-user-graduate"></i>  Students</li>
+
+                <li><i class="fas fa-clipboard-list"></i> Observation Forms</li>
+
+                 
+                 <li onclick="window.location.href='report_alert.html'" style="cursor: pointer;">
+                <i class="fas fa-chart-bar"></i>  Analytics</li>
+
+
+                <li><i class="fas fa-globe"></i> Language</li>
+                <li onclick="window.location.href='teacher_login.html'" style="cursor: pointer;">
+  <i class="fas fa-sign-out-alt"></i> Logout
+</li>
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="header">
+                <h2>Students List</h2>
+                <div class="user-info">
+                    <span>Ms. Anderson</span>
+                    <img src="https://randomuser.me/api/portraits/women/12.jpg" alt="Teacher">
+                </div>
+            </div>
+
+            <!-- Dashboard Cards -->
+            <div class="dashboard-cards">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Class Performance</h3>
+                        <i class="fas fa-chart-line" style="color: #63b3ed;"></i>
+                    </div>
+                    <p>Overall class accuracy: <strong>84%</strong></p>
+                    <p>Average response time: <strong>5.4s</strong></p>
+                    <div class="chart-container">
+                        <canvas id="performanceChart"></canvas>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Recent Activities</h3>
+                        <i class="fas fa-list" style="color: #63b3ed;"></i>
+                    </div>
+                    <p>Counting exercises completed by 22 students</p>
+                    <p>Number Match assigned to Grade 3</p>
+                    <div class="chart-container">
+                        <canvas id="activityChart"></canvas>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Announcements</h3>
+                        <i class="fas fa-bullhorn" style="color: #63b3ed;"></i>
+                    </div>
+                    <p>Parent-Teacher meetings next week</p>
+                    <p>Math competition on Friday</p>
+                    <div class="chart-container">
+                        <canvas id="announcementChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Students List -->
+            <div class="students-list">
+                <!-- Student 1 -->
+                <div class="student-card">
+                    <div class="student-info">
+                        <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Emma Johnson" class="student-avatar">
+                        <div class="student-details">
+                            <h3>Emma Johnson</h3>
+                            <p>Grade 3 • #12345</p>
+                        </div>
+                    </div>
+                    <div class="student-stats">
+                        <div class="stat">
+                            <div class="stat-value">92%</div>
+                            <div class="stat-label">Accuracy</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">5.3s</div>
+                            <div class="stat-label">Avg resp</div>
+                        </div>
+                    </div>
+                    <div class="student-activities">
+                        <div class="activity">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Counting</span>
+                        </div>
+                        <div class="activity">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Number Match</span>
+                        </div>
+                        <div class="activity">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Sequencing</span>
+                        </div>
+                    </div>
+                    <div class="activity-buttons">
+                        <button class="btn btn-primary">View Report</button>
+                        <button class="btn btn-outline">Open Profile</button>
+                    </div>
+                </div>
+
+                <!-- Student 2 -->
+                <div class="student-card">
+                    <div class="student-info">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Jacob Williams" class="student-avatar">
+                        <div class="student-details">
+                            <h3>Jacob Williams</h3>
+                            <p>Grade 3 • #12346</p>
+                        </div>
+                    </div>
+                    <div class="student-stats">
+                        <div class="stat">
+                            <div class="stat-value">75%</div>
+                            <div class="stat-label">Accuracy</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">5.8s</div>
+                            <div class="stat-label">Avg resp</div>
+                        </div>
+                    </div>
+                    <div class="student-activities">
+                        <div class="activity">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Counting</span>
+                        </div>
+                        <div class="activity">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Number Match</span>
+                        </div>
+                        <div class="activity">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Tracing</span>
+                        </div>
+                    </div>
+                    <div class="activity-buttons">
+                        <button class="btn btn-primary">View Report</button>
+                        <button class="btn btn-outline">Open Profile</button>
+                    </div>
+                </div>
+
+                <!-- Student 3 -->
+                <div class="student-card">
+                    <div class="student-info">
+                        <img src="https://randomuser.me/api/portraits/women/45.jpg" alt="Sophia Martinez" class="student-avatar">
+                        <div class="student-details">
+                            <h3>Sophia Martinez</h3>
+                            <p>Grade 3 • #12448</p>
+                        </div>
+                    </div>
+                    <div class="student-stats">
+                        <div class="stat">
+                            <div class="stat-value">81%</div>
+                            <div class="stat-label">Accuracy</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">5.1s</div>
+                            <div class="stat-label">Avg resp</div>
+                        </div>
+                    </div>
+                    <div class="student-activities">
+                        <div class="activity">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Counting</span>
+                        </div>
+                        <div class="activity">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Number Sequencing</span>
+                        </div>
+                    </div>
+                    <div class="activity-buttons">
+                        <button class="btn btn-primary">View Report</button>
+                        <button class="btn btn-outline">Open Profile</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Roster Snapshot -->
+            <div class="roster-snapshot">
+                <h3>Roster Snapshot</h3>
+                <table class="roster-table">
+                    <thead>
+                        <tr>
+                            <th>Student</th>
+                            <th>Number Match</th>
+                            <th>Sequencing</th>
+                            <th>Tracing</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Emma Johnson</td>
+                            <td>Completed</td>
+                            <td>Completed</td>
+                            <td>In Progress</td>
+                            <td><span class="status-badge status-on-track">On Track</span></td>
+                        </tr>
+                        <tr>
+                            <td>Jacob Williams</td>
+                            <td>Completed</td>
+                            <td>Not Started</td>
+                            <td>Completed</td>
+                            <td><span class="status-badge status-needs-attention">Needs Attention</span></td>
+                        </tr>
+                        <tr>
+                            <td>Liam Wilson</td>
+                            <td>In Progress</td>
+                            <td>Not Started</td>
+                            <td>Not Started</td>
+                            <td><span class="status-badge status-needs-attention">Needs Attention</span></td>
+                        </tr>
+                        <tr>
+                            <td>Sophia Martinez</td>
+                            <td>Completed</td>
+                            <td>Completed</td>
+                            <td>Completed</td>
+                            <td><span class="status-badge status-on-track">On Track</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Logout Section -->
+            <div class="logout-section">
+                <button class="logout-btn" onclick="document.location='teacher_login.html'">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize charts
+            const performanceCtx = document.getElementById('performanceChart').getContext('2d');
+            const performanceChart = new Chart(performanceCtx, {
+                type: 'line',
+                data: {
+                    labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'],
+                    datasets: [{
+                        label: 'Class Accuracy',
+                        data: [75, 78, 82, 80, 84],
+                        borderColor: '#63b3ed',
+                        backgroundColor: 'rgba(99, 179, 237, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: false,
+                            min: 70,
+                            max: 100,
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            },
+                            ticks: {
+                                color: '#a0aec0'
+                            }
+                        },
+                        x: {
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            },
+                            ticks: {
+                                color: '#a0aec0'
+                            }
+                        }
+                    }
+                }
+            });
+
+            const activityCtx = document.getElementById('activityChart').getContext('2d');
+            const activityChart = new Chart(activityCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Completed', 'In Progress', 'Not Started'],
+                    datasets: [{
+                        data: [65, 20, 15],
+                        backgroundColor: [
+                            '#63b3ed',
+                            '#4299e1',
+                            '#2d3748'
+                        ],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    }
+                }
+            });
+
+            const announcementCtx = document.getElementById('announcementChart').getContext('2d');
+            const announcementChart = new Chart(announcementCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Math', 'Reading', 'Science', 'Writing'],
+                    datasets: [{
+                        label: 'Performance',
+                        data: [85, 78, 92, 75],
+                        backgroundColor: '#63b3ed'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            },
+                            ticks: {
+                                color: '#a0aec0'
+                            }
+                        },
+                        x: {
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            },
+                            ticks: {
+                                color: '#a0aec0'
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Add click event to navigation items
+            const navItems = document.querySelectorAll('.nav-links li');
+            navItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    navItems.forEach(i => i.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+            
+            // Add click event to view report buttons
+            const viewReportButtons = document.querySelectorAll('.btn-primary');
+            viewReportButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const studentName = this.closest('.student-card').querySelector('h3').textContent;
+                    alert(`Generating report for ${studentName}`);
+                });
+            });
+            
+            // Add click event to profile buttons
+            const profileButtons = document.querySelectorAll('.btn-outline');
+            profileButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const studentName = this.closest('.student-card').querySelector('h3').textContent;
+                    alert(`Opening profile for ${studentName}`);
+                });
+            });
+
+            // Logout button
+            const logoutBtn = document.querySelector('.logout-btn');
+            logoutBtn.addEventListener('click', function() {
+                alert('Logging out...');
+            });
+        });
+    </script>
+</body>
+</html>

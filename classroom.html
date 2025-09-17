@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classroom Creation Interface - Dark Theme</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: #121212;
+            color: #e0e0e0;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        
+        @media (max-width: 900px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .header {
+            grid-column: 1 / -1;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            font-size: 32px;
+            color: #e2e8f0;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .card {
+            background: #1e1e1e;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            padding: 25px;
+            transition: transform 0.3s ease;
+            border: 1px solid #2d3748;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #2d3748;
+        }
+        
+        .card-header h2 {
+            font-size: 22px;
+            color: #e2e8f0;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #cbd5e0;
+            font-size: 16px;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #2d3748;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: #2d3748;
+            color: #e2e8f0;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: #63b3ed;
+            box-shadow: 0 0 0 3px rgba(99, 179, 237, 0.2);
+        }
+        
+        .student-list {
+            list-style: none;
+            margin-top: 15px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        .student-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 15px;
+            background: #2d3748;
+            border-radius: 6px;
+            margin-bottom: 10px;
+        }
+        
+        .student-info {
+            flex: 1;
+        }
+        
+        .student-info h4 {
+            font-size: 16px;
+            margin-bottom: 5px;
+            color: #e2e8f0;
+        }
+        
+        .student-info p {
+            font-size: 14px;
+            color: #a0aec0;
+        }
+        
+        .student-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn {
+            padding: 10px 18px;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .btn i {
+            margin-right: 8px;
+        }
+        
+        .btn-primary {
+            background: #63b3ed;
+            color: #1a202c;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #63b3ed;
+            color: #63b3ed;
+        }
+        
+        .btn-danger {
+            background: #e53e3e;
+            color: white;
+        }
+        
+        .btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+        
+        .add-student-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .file-upload {
+            border: 2px dashed #2d3748;
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 20px 0;
+            background: #2d3748;
+        }
+        
+        .file-upload:hover {
+            border-color: #63b3ed;
+            background: rgba(99, 179, 237, 0.05);
+        }
+        
+        .file-upload i {
+            font-size: 40px;
+            color: #63b3ed;
+            margin-bottom: 15px;
+        }
+        
+        .file-upload p {
+            color: #a0aec0;
+            margin-bottom: 10px;
+        }
+        
+        .file-upload .btn {
+            margin-top: 10px;
+        }
+        
+        .create-btn {
+            width: 100%;
+            padding: 15px;
+            background: #63b3ed;
+            color: #1a202c;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+        
+        .create-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            background: #4299e1;
+        }
+        
+        .preview-card {
+            background: #2d3748;
+            color: #e2e8f0;
+        }
+        
+        .preview-header {
+            color: #e2e8f0;
+            border-bottom: 1px solid #3c4b64;
+        }
+        
+        .class-info {
+            margin-bottom: 25px;
+        }
+        
+        .class-info h3 {
+            font-size: 24px;
+            margin-bottom: 5px;
+            color: #e2e8f0;
+        }
+        
+        .class-info p {
+            font-size: 16px;
+            color: #a0aec0;
+        }
+        
+        .preview-student {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 6px;
+            margin-bottom: 10px;
+        }
+        
+        .student-subject {
+            padding: 4px 10px;
+            background: rgba(99, 179, 237, 0.2);
+            border-radius: 20px;
+            font-size: 12px;
+            color: #63b3ed;
+        }
+        
+        /* Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #2d3748;
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #63b3ed;
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4299e1;
+        }
+        
+        /* Placeholder color */
+        ::placeholder {
+            color: #a0aec0;
+            opacity: 1;
+        }
+        
+        :-ms-input-placeholder {
+            color: #a0aec0;
+        }
+        
+        ::-ms-input-placeholder {
+            color: #a0aec0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Create New Classroom</h1>
+        </div>
+        
+        <!-- Creation Form -->
+        <div class="card">
+            <div class="card-header">
+                <h2>Classroom Details</h2>
+            </div>
+            
+            <div class="form-group">
+                <label for="classroomName">Classroom Name</label>
+                <input type="text" id="classroomName" class="form-control" placeholder="Enter classroom name" value="Class A">
+            </div>
+            
+            <div class="form-group">
+                <label for="year">Year</label>
+                <input type="text" id="year" class="form-control" placeholder="Enter year" value="2024">
+            </div>
+            
+            <div class="card-header">
+                <h2>Add Students</h2>
+            </div>
+            
+            <div class="add-student-form">
+                <div class="form-group">
+                    <label for="studentName">Name</label>
+                    <input type="text" id="studentName" class="form-control" placeholder="Student name" value="John Smith">
+                </div>
+                
+                <div class="form-group">
+                    <label for="studentAge">Age</label>
+                    <input type="number" id="studentAge" class="form-control" placeholder="Age" value="10">
+                </div>
+                
+                <div class="form-group">
+                    <label for="studentSubject">Subject</label>
+                    <input type="text" id="studentSubject" class="form-control" placeholder="Subject" value="English">
+                </div>
+                
+                <div class="form-group" style="align-self: end;">
+                    <button class="btn btn-primary" id="addStudentBtn">
+                        <i class="fas fa-plus"></i> Add manually
+                    </button>
+                </div>
+            </div>
+            
+            <div class="file-upload" id="fileUpload">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <h3>Import Students</h3>
+                <p>Drag and drop a file here or import from CSV/Excel</p>
+                <button class="btn btn-outline">
+                    <i class="fas fa-file-import"></i> Browse Files
+                </button>
+            </div>
+            
+            <button class="create-btn" id="createClassroomBtn">
+                Create Classroom
+            </button>
+        </div>
+        
+        <!-- Preview Section -->
+        <div class="card preview-card">
+            <div class="card-header preview-header">
+                <h2>Class Preview</h2>
+            </div>
+            
+            <div class="class-info">
+                <h3 id="previewClassName">Class A</h3>
+                <p id="previewYear">2024</p>
+            </div>
+            
+            <h3>Students</h3>
+            <ul class="student-list" id="previewStudentList">
+                <li class="preview-student">
+                    <div class="student-info">
+                        <h4>John Smith</h4>
+                        <p>Age: 10</p>
+                    </div>
+                    <span class="student-subject">English</span>
+                </li>
+                <!-- More students will be added here dynamically -->
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const students = [
+                { name: 'John Smith', age: 10, subject: 'English' }
+            ];
+            
+            // DOM Elements
+            const classroomNameInput = document.getElementById('classroomName');
+            const yearInput = document.getElementById('year');
+            const studentNameInput = document.getElementById('studentName');
+            const studentAgeInput = document.getElementById('studentAge');
+            const studentSubjectInput = document.getElementById('studentSubject');
+            const addStudentBtn = document.getElementById('addStudentBtn');
+            const createClassroomBtn = document.getElementById('createClassroomBtn');
+            const fileUpload = document.getElementById('fileUpload');
+            const previewClassName = document.getElementById('previewClassName');
+            const previewYear = document.getElementById('previewYear');
+            const previewStudentList = document.getElementById('previewStudentList');
+            
+            // Update preview when classroom details change
+            classroomNameInput.addEventListener('input', updatePreview);
+            yearInput.addEventListener('input', updatePreview);
+            
+            // Add student manually
+            addStudentBtn.addEventListener('click', function() {
+                const name = studentNameInput.value.trim();
+                const age = studentAgeInput.value.trim();
+                const subject = studentSubjectInput.value.trim();
+                
+                if (name && age && subject) {
+                    students.push({ name, age, subject });
+                    updateStudentPreview();
+                    
+                    // Clear the form
+                    studentNameInput.value = '';
+                    studentAgeInput.value = '';
+                    studentSubjectInput.value = '';
+                    
+                    // Show confirmation
+                    alert(`Student ${name} added successfully!`);
+                } else {
+                    alert('Please fill in all student details');
+                }
+            });
+            
+            // Create classroom
+            createClassroomBtn.addEventListener('click', function() {
+                const className = classroomNameInput.value.trim();
+                const year = yearInput.value.trim();
+                
+                if (!className || !year) {
+                    alert('Please fill in classroom name and year');
+                    return;
+                }
+                
+                if (students.length === 0) {
+                    alert('Please add at least one student');
+                    return;
+                }
+                
+                // Simulate creation process
+                createClassroomBtn.textContent = 'Creating...';
+                createClassroomBtn.disabled = true;
+                
+                setTimeout(function() {
+                    alert(`Classroom "${className}" created successfully with ${students.length} students!`);
+                    createClassroomBtn.textContent = 'Create Classroom';
+                    createClassroomBtn.disabled = false;
+                }, 1500);
+            });
+            
+            // File upload interaction
+            fileUpload.addEventListener('click', function() {
+                alert('File upload functionality would be implemented here. In a real application, this would allow you to select a CSV or Excel file to import students.');
+            });
+            
+            // Update preview functions
+            function updatePreview() {
+                previewClassName.textContent = classroomNameInput.value || 'Class A';
+                previewYear.textContent = yearInput.value || '2024';
+            }
+            
+            function updateStudentPreview() {
+                previewStudentList.innerHTML = '';
+                
+                students.forEach(student => {
+                    const li = document.createElement('li');
+                    li.className = 'preview-student';
+                    li.innerHTML = `
+                        <div class="student-info">
+                            <h4>${student.name}</h4>
+                            <p>Age: ${student.age}</p>
+                        </div>
+                        <span class="student-subject">${student.subject}</span>
+                    `;
+                    previewStudentList.appendChild(li);
+                });
+            }
+            
+            // Initialize preview
+            updatePreview();
+            updateStudentPreview();
+        });
+    </script>
+</body>
+</html>
